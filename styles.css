@@ -1,0 +1,90 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    background-color: #ea1d2c; /* Vermelho iFood */
+    color: white;
+    padding: 30px 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+header h1 { margin: 0; font-size: 24px; }
+header p { margin: 5px 0 0; opacity: 0.9; font-size: 14px; }
+
+/* O CARD DO PRODUTO */
+.item {
+    background: white;
+    margin: 15px 20px;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex; /* Alinha foto e texto lado a lado */
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.item:active { transform: scale(0.98); }
+
+/* A FOTO DO PRODUTO */
+.item-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover; /* Corta a imagem para caber no quadrado sem distorcer */
+    margin-right: 15px;
+    background-color: #eee;
+}
+
+.item-info {
+    flex: 1; /* Ocupa o espaço restante */
+}
+
+.item-info h3 { margin: 0; font-size: 16px; color: #333; }
+.item-info p { margin: 4px 0; color: #717171; font-size: 12px; line-height: 1.4; }
+.price { font-weight: bold; color: #50a773; margin-top: 8px; font-size: 15px; }
+
+/* BOTÃO DE ADICIONAR */
+.add-btn {
+    background-color: white;
+    color: #ea1d2c;
+    border: 1px solid #ea1d2c;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    margin-left: 10px;
+}
+
+.add-btn:hover { background-color: #ea1d2c; color: white; }
+
+/* BARRA DO CARRINHO */
+.cart-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background-color: #ea1d2c;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(234, 29, 44, 0.4);
+    cursor: pointer;
+    z-index: 100;
+}
+
+.cart-info p { margin: 0; font-weight: bold; }
+.cart-info small { font-size: 12px; opacity: 0.8; }

@@ -1,0 +1,105 @@
+<div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Nome do Produto</h2>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <p id="modal-desc">Descrição do produto...</p>
+                <p class="modal-price" id="modal-price">R$ 0,00</p>
+                
+                <div class="input-group">
+                    <label>Observações:</label>
+                    <textarea id="modal-obs" placeholder="Ex: Sem cebola, carne bem passada..."></textarea>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="add-to-cart-btn" onclick="confirmAdd()">
+                    Adicionar ao Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    ```
+
+### 2. `styles.css` (Estilizando a janela)
+Adicione este CSS no final do seu arquivo. Isso cria o fundo escuro transparente e a caixinha branca no centro.
+
+```css
+/* ... (Seu CSS anterior) ... */
+
+/* MODAL (Fundo escuro) */
+.modal-overlay {
+    display: none; /* Começa invisível */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Preto 60% transparente */
+    z-index: 1000;
+    justify-content: center;
+    align-items: center; /* Centraliza na tela */
+    animation: fadeIn 0.3s;
+}
+
+/* CAIXA BRANCA DO MODAL */
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.modal-header h2 { margin: 0; font-size: 18px; color: #333; }
+.close-btn { font-size: 24px; cursor: pointer; color: #999; }
+
+.modal-price {
+    font-size: 20px;
+    color: #2e7d32;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 5px;
+    font-family: inherit;
+    box-sizing: border-box; /* Garante que o padding não estoure a largura */
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    background-color: #ea1d2c;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 15px;
+    border: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
